@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+<h2>Your Tasks</h2>
+
+<form method="POST" class="mb-3">
+    <input name="title" class="form-control" placeholder="Enter task" required>
+</form>
+
+{% for task in tasks %}
+<div class="card p-2 mb-2">
+    {{ task.title }} -
+    <b>{{ task.status }}</b>
+
+    <a href="/complete/{{task.id}}" class="btn btn-sm btn-success">✔️</a>
+    <a href="/delete/{{task.id}}" class="btn btn-sm btn-danger">❌</a>
+</div>
+{% endfor %}
+
+</div>
+{% endblock %}
